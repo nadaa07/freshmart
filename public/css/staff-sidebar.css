@@ -1,0 +1,192 @@
+:root {
+    --staff-sidebar-green: #173f32;
+    --staff-sidebar-active: #315b48;
+    --staff-sidebar-text: #d6e2d9;
+}
+
+.staff-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1050;
+    display: flex;
+    width: 255px;
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 28px 18px;
+    background: var(--staff-sidebar-green);
+    color: #fff;
+    scrollbar-width: thin;
+    transition: transform .24s ease;
+}
+
+.staff-sidebar-brand {
+    display: block;
+    padding: 0 12px 25px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.staff-sidebar-brand span { color: #a9bd91; }
+
+.staff-sidebar-label {
+    margin: 24px 12px 12px;
+    color: #9cad9d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.staff-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.staff-sidebar-menu a,
+.staff-sidebar-logout {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--staff-sidebar-text);
+    font: 500 13px 'DM Sans', sans-serif;
+    text-align: left;
+    text-decoration: none;
+}
+
+.staff-sidebar-menu a i,
+.staff-sidebar-logout i {
+    flex: 0 0 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.staff-sidebar-menu a:hover,
+.staff-sidebar-menu a:focus-visible,
+.staff-sidebar-menu a.active {
+    background: var(--staff-sidebar-active);
+    color: #fff;
+}
+
+.staff-sidebar-menu a.active { font-weight: 700; }
+
+.staff-sidebar-menu a:focus-visible,
+.staff-sidebar-brand:focus-visible,
+.staff-sidebar-logout:focus-visible,
+.staff-sidebar-toggle:focus-visible {
+    outline: 2px solid #dce8d9;
+    outline-offset: 3px;
+}
+
+.staff-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.staff-sidebar-profile {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 7px 13px;
+}
+
+.staff-sidebar-avatar {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dce8d9;
+    color: var(--staff-sidebar-green);
+    font-size: 18px;
+}
+
+.staff-sidebar-identity { min-width: 0; }
+.staff-sidebar-identity strong,
+.staff-sidebar-identity small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.staff-sidebar-identity strong { font-size: 12px; }
+.staff-sidebar-identity small { margin-top: 2px; color: #b6c9bc; font-size: 10px; }
+
+.staff-sidebar-bottom form { margin: 0; }
+.staff-sidebar-logout {
+    width: 100%;
+    color: #d4c1b9;
+    cursor: pointer;
+}
+.staff-sidebar-logout:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+.staff-sidebar-toggle,
+.staff-sidebar-backdrop { display: none; }
+
+body > .main {
+    width: calc(100% - 255px);
+    min-width: 0;
+    margin-left: 255px;
+}
+
+@media (max-width: 900px) {
+    .staff-sidebar { width: 225px; }
+    body > .main {
+        width: calc(100% - 225px);
+        margin-left: 225px;
+    }
+}
+
+@media (max-width: 768px) {
+    .staff-sidebar {
+        width: min(270px, 86vw);
+        padding-top: 74px;
+        transform: translateX(-100%);
+    }
+    body.staff-sidebar-open { overflow: hidden; }
+    body.staff-sidebar-open .staff-sidebar { transform: translateX(0); }
+    .staff-sidebar-toggle {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 1060;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 1px solid #e4e9e1;
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 4px 14px rgba(25,59,41,.12);
+        color: var(--staff-sidebar-green);
+        cursor: pointer;
+        font-size: 23px;
+    }
+    .staff-sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        display: none;
+        border: 0;
+        background: rgba(17,29,22,.48);
+    }
+    body.staff-sidebar-open .staff-sidebar-backdrop { display: block; }
+    body > .main {
+        width: 100%;
+        margin-left: 0;
+        padding-top: 78px;
+    }
+}

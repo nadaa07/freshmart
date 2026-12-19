@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2050" viewBox="0 0 1600 2050" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 28px; font-weight: 700; fill: #1f2937; }
+      .subtitle { font-size: 13px; fill: #4b5563; }
+      .lane-header { font-size: 16px; font-weight: 700; fill: #111827; }
+      .label { font-size: 13px; fill: #111827; }
+      .small { font-size: 11px; fill: #374151; }
+      .action { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+      .decision { fill: #fff7ed; stroke: #c2410c; stroke-width: 1.5; }
+      .system { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+      .admin { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; }
+      .staff { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; }
+      .customer { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; }
+      .arrow { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrowhead); }
+      .arrow-dash { stroke: #64748b; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrowhead); }
+      .note { fill: #fefce8; stroke: #ca8a04; stroke-width: 1; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#334155" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1600" height="2050" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="800" y="45" text-anchor="middle" class="title">Activity Diagram - Sistem Pemesanan FreshMart</text>
+  <text x="800" y="68" text-anchor="middle" class="subtitle">Berdasarkan alur kode: Pelanggan, Sistem FreshMart, Admin, dan Staff Gudang</text>
+
+  <!-- Lane frames -->
+  <!-- Headers -->
+  <rect x="40" y="90" width="370" height="50" fill="#e2e8f0" stroke="#334155"/>
+  <rect x="410" y="90" width="390" height="50" fill="#dbeafe" stroke="#334155"/>
+  <rect x="800" y="90" width="370" height="50" fill="#fee2e2" stroke="#334155"/>
+  <rect x="1170" y="90" width="390" height="50" fill="#dcfce7" stroke="#334155"/>
+  <text x="225" y="121" text-anchor="middle" class="lane-header">Pelanggan</text>
+  <text x="605" y="121" text-anchor="middle" class="lane-header">Sistem FreshMart</text>
+  <text x="985" y="121" text-anchor="middle" class="lane-header">Admin</text>
+  <text x="1365" y="121" text-anchor="middle" class="lane-header">Staff Gudang</text>
+
+  <!-- Lane bodies -->
+  <rect x="40" y="140" width="370" height="1860" fill="#fbfdff" stroke="#334155"/>
+  <rect x="410" y="140" width="390" height="1860" fill="#f8fbff" stroke="#334155"/>
+  <rect x="800" y="140" width="370" height="1860" fill="#fffafa" stroke="#334155"/>
+  <rect x="1170" y="140" width="390" height="1860" fill="#f7fff9" stroke="#334155"/>
+
+  <!-- Start -->
+  <circle cx="225" cy="180" r="14" fill="#111827"/>
+  <text x="225" y="210" text-anchor="middle" class="small">Mulai</text>
+
+  <!-- Pelanggan: auth/browse -->
+  <rect x="110" y="230" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="252" text-anchor="middle" class="label">Buka website / Login atau</text>
+  <text x="225" y="268" text-anchor="middle" class="label">Registrasi</text>
+
+  <rect x="110" y="310" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="332" text-anchor="middle" class="label">Lihat produk / kategori</text>
+  <text x="225" y="348" text-anchor="middle" class="label">dan pilih produk</text>
+
+  <rect x="110" y="390" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="412" text-anchor="middle" class="label">Tambah produk ke</text>
+  <text x="225" y="428" text-anchor="middle" class="label">keranjang</text>
+
+  <rect x="110" y="470" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="492" text-anchor="middle" class="label">Buka keranjang &amp; pilih</text>
+  <text x="225" y="508" text-anchor="middle" class="label">Checkout</text>
+
+  <!-- System: validate stock -->
+  <rect x="490" y="470" rx="18" ry="18" width="230" height="52" class="system"/>
+  <text x="605" y="492" text-anchor="middle" class="label">Validasi produk aktif &amp;</text>
+  <text x="605" y="508" text-anchor="middle" class="label">stok batch tersedia</text>
+
+  <polygon points="605,555 665,595 605,635 545,595" class="decision"/>
+  <text x="605" y="592" text-anchor="middle" class="label">Stok</text>
+  <text x="605" y="608" text-anchor="middle" class="label">cukup?</text>
+
+  <rect x="110" y="569" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="591" text-anchor="middle" class="label">Perbarui keranjang</text>
+  <text x="225" y="607" text-anchor="middle" class="label">(sesuaikan jumlah)</text>
+
+  <!-- System: create order -->
+  <rect x="455" y="670" rx="18" ry="18" width="300" height="78" class="system"/>
+  <text x="605" y="692" text-anchor="middle" class="label">Buat pesanan (menunggu_pembayaran),</text>
+  <text x="605" y="708" text-anchor="middle" class="label">detail pesanan, pembayaran (menunggu),</text>
+  <text x="605" y="724" text-anchor="middle" class="label">kode pengambilan, kosongkan keranjang</text>
+
+  <!-- Customer: choose payment -->
+  <polygon points="225,790 295,835 225,880 155,835" class="decision"/>
+  <text x="225" y="830" text-anchor="middle" class="label">Metode</text>
+  <text x="225" y="846" text-anchor="middle" class="label">bayar?</text>
+
+  <!-- Transfer branch -->
+  <rect x="110" y="920" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="942" text-anchor="middle" class="label">Upload bukti pembayaran</text>
+  <text x="225" y="958" text-anchor="middle" class="label">(transfer bank / e-wallet)</text>
+
+  <rect x="455" y="920" rx="18" ry="18" width="300" height="68" class="system"/>
+  <text x="605" y="942" text-anchor="middle" class="label">Simpan bukti, pembayaran =</text>
+  <text x="605" y="958" text-anchor="middle" class="label">menunggu_verifikasi, pesanan =</text>
+  <text x="605" y="974" text-anchor="middle" class="label">menunggu_verifikasi, notifikasi Admin</text>
+
+  <rect x="855" y="920" rx="18" ry="18" width="260" height="52" class="admin"/>
+  <text x="985" y="942" text-anchor="middle" class="label">Periksa bukti pembayaran</text>
+  <text x="985" y="958" text-anchor="middle" class="label">transfer</text>
+
+  <polygon points="985,1015 1050,1060 985,1105 920,1060" class="decision"/>
+  <text x="985" y="1055" text-anchor="middle" class="label">Valid?</text>
+
+  <rect x="455" y="1034" rx="18" ry="18" width="300" height="68" class="system"/>
+  <text x="605" y="1056" text-anchor="middle" class="label">Tolak pembayaran (ditolak),</text>
+  <text x="605" y="1072" text-anchor="middle" class="label">pesanan kembali menunggu_pembayaran,</text>
+  <text x="605" y="1088" text-anchor="middle" class="label">notifikasi Pelanggan</text>
+
+  <rect x="855" y="1140" rx="18" ry="18" width="260" height="52" class="admin"/>
+  <text x="985" y="1162" text-anchor="middle" class="label">Setujui pembayaran</text>
+  <text x="985" y="1178" text-anchor="middle" class="label">transfer</text>
+
+  <rect x="455" y="1132" rx="18" ry="18" width="300" height="68" class="system"/>
+  <text x="605" y="1154" text-anchor="middle" class="label">Alokasi stok FEFO, pembayaran =</text>
+  <text x="605" y="1170" text-anchor="middle" class="label">berhasil, pesanan = diproses,</text>
+  <text x="605" y="1186" text-anchor="middle" class="label">notifikasi Pelanggan &amp; Staff Gudang</text>
+
+  <!-- COD branch -->
+  <rect x="855" y="790" rx="18" ry="18" width="260" height="52" class="admin"/>
+  <text x="985" y="812" text-anchor="middle" class="label">Proses pesanan COD</text>
+  <text x="985" y="828" text-anchor="middle" class="label">(mulai diproses)</text>
+
+  <rect x="455" y="782" rx="18" ry="18" width="300" height="68" class="system"/>
+  <text x="605" y="804" text-anchor="middle" class="label">Alokasi stok FEFO, pesanan = diproses,</text>
+  <text x="605" y="820" text-anchor="middle" class="label">pembayaran tetap menunggu,</text>
+  <text x="605" y="836" text-anchor="middle" class="label">notifikasi Pelanggan &amp; Staff Gudang</text>
+
+  <!-- Staff flow -->
+  <rect x="1245" y="1245" rx="18" ry="18" width="240" height="52" class="staff"/>
+  <text x="1365" y="1267" text-anchor="middle" class="label">Lihat pesanan diproses</text>
+  <text x="1365" y="1283" text-anchor="middle" class="label">dan mulai persiapan</text>
+
+  <rect x="455" y="1245" rx="18" ry="18" width="300" height="52" class="system"/>
+  <text x="605" y="1267" text-anchor="middle" class="label">Update pesanan = sedang_disiapkan,</text>
+  <text x="605" y="1283" text-anchor="middle" class="label">notifikasi Pelanggan</text>
+
+  <rect x="1245" y="1335" rx="18" ry="18" width="240" height="52" class="staff"/>
+  <text x="1365" y="1357" text-anchor="middle" class="label">Selesaikan persiapan</text>
+  <text x="1365" y="1373" text-anchor="middle" class="label">pesanan</text>
+
+  <rect x="455" y="1335" rx="18" ry="18" width="300" height="52" class="system"/>
+  <text x="605" y="1357" text-anchor="middle" class="label">Update pesanan = siap_diambil,</text>
+  <text x="605" y="1373" text-anchor="middle" class="label">notifikasi Pelanggan</text>
+
+  <rect x="110" y="1425" rx="18" ry="18" width="230" height="52" class="customer"/>
+  <text x="225" y="1447" text-anchor="middle" class="label">Datang ke FreshMart &amp;</text>
+  <text x="225" y="1463" text-anchor="middle" class="label">tunjukkan kode pengambilan</text>
+
+  <rect x="1245" y="1425" rx="18" ry="18" width="240" height="52" class="staff"/>
+  <text x="1365" y="1447" text-anchor="middle" class="label">Input / verifikasi kode</text>
+  <text x="1365" y="1463" text-anchor="middle" class="label">pengambilan</text>
+
+  <polygon points="1365,1515 1435,1560 1365,1605 1295,1560" class="decision"/>
+  <text x="1365" y="1555" text-anchor="middle" class="label">Metode</text>
+  <text x="1365" y="1571" text-anchor="middle" class="label">COD?</text>
+
+  <rect x="455" y="1490" rx="18" ry="18" width="300" height="52" class="system"/>
+  <text x="605" y="1512" text-anchor="middle" class="label">COD: set pembayaran berhasil</text>
+  <text x="605" y="1528" text-anchor="middle" class="label">dan tanggal pembayaran</text>
+
+  <rect x="455" y="1578" rx="18" ry="18" width="300" height="52" class="system"/>
+  <text x="605" y="1600" text-anchor="middle" class="label">Transfer: pastikan pembayaran</text>
+  <text x="605" y="1616" text-anchor="middle" class="label">sudah berhasil diverifikasi Admin</text>
+
+  <rect x="455" y="1685" rx="18" ry="18" width="300" height="68" class="system"/>
+  <text x="605" y="1707" text-anchor="middle" class="label">Update pengambilan = sudah_diambil,</text>
+  <text x="605" y="1723" text-anchor="middle" class="label">pesanan = selesai, notifikasi Pelanggan</text>
+  <text x="605" y="1739" text-anchor="middle" class="label">(catat petugas &amp; tanggal pengambilan)</text>
+
+  <!-- End -->
+  <circle cx="225" cy="1719" r="16" fill="none" stroke="#111827" stroke-width="2"/>
+  <circle cx="225" cy="1719" r="10" fill="#111827"/>
+  <text x="225" y="1750" text-anchor="middle" class="small">Selesai</text>
+
+  <!-- Notes -->
+  <rect x="70" y="1875" width="670" height="95" rx="8" class="note"/>
+  <text x="90" y="1900" class="label" font-weight="700">Catatan alur sesuai sistem:</text>
+  <text x="90" y="1922" class="small">• Checkout membuat pesanan, detail pesanan, pembayaran (menunggu), dan kode pengambilan; keranjang dikosongkan.</text>
+  <text x="90" y="1940" class="small">• Transfer Bank: upload bukti → menunggu verifikasi Admin. Jika ditolak, pelanggan dapat upload ulang bukti.</text>
+  <text x="90" y="1958" class="small">• COD: Admin memproses pesanan; pembayaran tetap menunggu sampai dikonfirmasi saat pengambilan oleh Staff Gudang.</text>
+
+  <rect x="770" y="1875" width="760" height="95" rx="8" class="note"/>
+  <text x="790" y="1900" class="label" font-weight="700">Status utama:</text>
+  <text x="790" y="1922" class="small">• Pesanan: menunggu_pembayaran → menunggu_verifikasi → diproses → sedang_disiapkan → siap_diambil → selesai.</text>
+  <text x="790" y="1940" class="small">• Pembayaran: menunggu / menunggu_verifikasi / berhasil / ditolak. Transfer disetujui Admin; COD berhasil saat pengambilan.</text>
+  <text x="790" y="1958" class="small">• Pengambilan: belum_diambil → sudah_diambil, diverifikasi dengan kode_pengambilan oleh Staff Gudang.</text>
+
+  <!-- Arrows -->
+  <path d="M225,194 L225,230" class="arrow"/>
+  <path d="M225,282 L225,310" class="arrow"/>
+  <path d="M225,362 L225,390" class="arrow"/>
+  <path d="M225,442 L225,470" class="arrow"/>
+  <path d="M340,496 L490,496" class="arrow"/>
+  <path d="M605,522 L605,555" class="arrow"/>
+
+  <!-- Stock decision -->
+  <path d="M545,595 L340,595" class="arrow"/>
+  <text x="430" y="586" class="small">Tidak</text>
+  <path d="M225,569 L225,522" class="arrow"/>
+  <path d="M605,635 L605,670" class="arrow"/>
+  <text x="620" y="653" class="small">Ya</text>
+
+  <path d="M605,748 L605,765 L225,765 L225,790" class="arrow"/>
+
+  <!-- Payment decision -->
+  <path d="M225,880 L225,920" class="arrow"/>
+  <text x="238" y="902" class="small">Transfer Bank</text>
+  <path d="M295,835 L855,816" class="arrow"/>
+  <text x="560" y="812" class="small">COD</text>
+
+  <!-- Transfer flow -->
+  <path d="M340,946 L455,946" class="arrow"/>
+  <path d="M755,954 L855,946" class="arrow"/>
+  <path d="M985,972 L985,1015" class="arrow"/>
+  <path d="M920,1060 L755,1068" class="arrow"/>
+  <text x="830" y="1052" class="small">Tidak valid</text>
+  <path d="M455,1068 L225,1068 L225,972" class="arrow"/>
+  <text x="300" y="1058" class="small">Upload ulang</text>
+
+  <path d="M985,1105 L985,1140" class="arrow"/>
+  <text x="1000" y="1125" class="small">Valid</text>
+  <path d="M855,1166 L755,1166" class="arrow"/>
+
+  <!-- COD flow -->
+  <path d="M855,816 L755,816" class="arrow"/>
+
+  <!-- Merge to staff -->
+  <path d="M605,1200 L605,1222 L1365,1222 L1365,1245" class="arrow"/>
+  <path d="M605,850 L605,875 L410,875 L410,1222 L1365,1222" class="arrow-dash"/>
+
+  <!-- Staff prep -->
+  <path d="M1245,1271 L755,1271" class="arrow"/>
+  <path d="M605,1297 L605,1316 L1365,1316 L1365,1335" class="arrow"/>
+  <path d="M1245,1361 L755,1361" class="arrow"/>
+  <path d="M605,1387 L605,1406 L225,1406 L225,1425" class="arrow"/>
+  <path d="M340,1451 L1245,1451" class="arrow"/>
+  <path d="M1365,1477 L1365,1515" class="arrow"/>
+
+  <!-- Pickup decision -->
+  <path d="M1295,1560 L755,1516" class="arrow"/>
+  <text x="1040" y="1528" class="small">Ya (COD)</text>
+  <path d="M1365,1605 L1365,1630 L755,1630 L755,1604" class="arrow"/>
+  <text x="1040" y="1642" class="small">Tidak (Transfer)</text>
+
+  <path d="M605,1542 L605,1560 L605,1685" class="arrow"/>
+  <path d="M605,1630 L605,1685" class="arrow"/>
+
+  <!-- End -->
+  <path d="M455,1719 L241,1719" class="arrow"/>
+</svg>

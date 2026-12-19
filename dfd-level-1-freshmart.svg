@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1280" viewBox="0 0 1900 1280" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 32px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4b5563; }
+      .entity { fill: #ffffff; stroke: #1f2937; stroke-width: 2.2; }
+      .process { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2.4; }
+      .store { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+      .store-line { stroke: #c2410c; stroke-width: 2; }
+      .label { font-size: 15px; font-weight: 700; fill: #111827; }
+      .plabel { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 12px; fill: #111827; }
+      .flow { stroke: #374151; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .flowtext { font-size: 11px; fill: #1f2937; paint-order: stroke fill; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .note-title { font-size: 13px; font-weight: 700; fill: #111827; }
+      .note { font-size: 11.5px; fill: #374151; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 z" fill="#374151" />
+    </marker>
+    <filter id="shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1900" height="1280" fill="#ffffff"/>
+  <text x="950" y="48" text-anchor="middle" class="title">DFD Level 1 - Sistem FreshMart</text>
+  <text x="950" y="72" text-anchor="middle" class="subtitle">Diagram aliran data level 1 yang menggambarkan proses utama, data store, entitas eksternal, dan aliran data</text>
+
+  <!-- External Entities -->
+  <rect x="55" y="210" width="190" height="80" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="150" y="256" text-anchor="middle" class="label">Pelanggan</text>
+
+  <rect x="55" y="760" width="190" height="80" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="150" y="806" text-anchor="middle" class="label">Admin</text>
+
+  <rect x="1655" y="210" width="190" height="80" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="1750" y="256" text-anchor="middle" class="label">Staff Gudang</text>
+
+  <rect x="1655" y="760" width="190" height="80" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="1750" y="806" text-anchor="middle" class="label">Owner</text>
+
+  <!-- Processes -->
+  <!-- P1 -->
+  <circle cx="420" cy="250" r="82" class="process" filter="url(#shadow)"/>
+  <text x="420" y="228" text-anchor="middle" class="small">P1.0</text>
+  <text x="420" y="250" text-anchor="middle" class="plabel">Autentikasi &amp;</text>
+  <text x="420" y="270" text-anchor="middle" class="plabel">Profil Pengguna</text>
+
+  <!-- P3 -->
+  <circle cx="800" cy="250" r="82" class="process" filter="url(#shadow)"/>
+  <text x="800" y="228" text-anchor="middle" class="small">P2.0</text>
+  <text x="800" y="250" text-anchor="middle" class="plabel">Keranjang &amp;</text>
+  <text x="800" y="270" text-anchor="middle" class="plabel">Pemesanan</text>
+
+  <!-- P5 -->
+  <circle cx="1400" cy="250" r="82" class="process" filter="url(#shadow)"/>
+  <text x="1400" y="228" text-anchor="middle" class="small">P4.0</text>
+  <text x="1400" y="250" text-anchor="middle" class="plabel">Persiapan &amp;</text>
+  <text x="1400" y="270" text-anchor="middle" class="plabel">Pengambilan</text>
+
+  <!-- P2 -->
+  <circle cx="420" cy="800" r="82" class="process" filter="url(#shadow)"/>
+  <text x="420" y="778" text-anchor="middle" class="small">P3.0</text>
+  <text x="420" y="800" text-anchor="middle" class="plabel">Kelola Master</text>
+  <text x="420" y="820" text-anchor="middle" class="plabel">Data &amp; Stok</text>
+
+  <!-- P4 -->
+  <circle cx="950" cy="800" r="82" class="process" filter="url(#shadow)"/>
+  <text x="950" y="778" text-anchor="middle" class="small">P5.0</text>
+  <text x="950" y="800" text-anchor="middle" class="plabel">Kelola</text>
+  <text x="950" y="820" text-anchor="middle" class="plabel">Pembayaran</text>
+
+  <!-- P6 -->
+  <circle cx="1400" cy="800" r="82" class="process" filter="url(#shadow)"/>
+  <text x="1400" y="778" text-anchor="middle" class="small">P6.0</text>
+  <text x="1400" y="800" text-anchor="middle" class="plabel">Laporan &amp;</text>
+  <text x="1400" y="820" text-anchor="middle" class="plabel">Dashboard</text>
+
+  <!-- Data Stores band -->
+  <text x="950" y="470" text-anchor="middle" class="note-title" fill="#9a3412">DATA STORE</text>
+
+  <!-- D1 -->
+  <rect x="110" y="500" width="190" height="44" class="store"/>
+  <line x1="145" y1="500" x2="145" y2="544" class="store-line"/>
+  <text x="128" y="527" text-anchor="middle" class="small" font-weight="700">D1</text>
+  <text x="222" y="527" text-anchor="middle" class="small">Pengguna</text>
+
+  <!-- D2 -->
+  <rect x="320" y="500" width="210" height="44" class="store"/>
+  <line x1="355" y1="500" x2="355" y2="544" class="store-line"/>
+  <text x="338" y="527" text-anchor="middle" class="small" font-weight="700">D2</text>
+  <text x="442" y="527" text-anchor="middle" class="small">Produk &amp; Kategori</text>
+
+  <!-- D3 -->
+  <rect x="550" y="500" width="190" height="44" class="store"/>
+  <line x1="585" y1="500" x2="585" y2="544" class="store-line"/>
+  <text x="568" y="527" text-anchor="middle" class="small" font-weight="700">D3</text>
+  <text x="662" y="527" text-anchor="middle" class="small">Stok / Batch</text>
+
+  <!-- D4 -->
+  <rect x="760" y="500" width="170" height="44" class="store"/>
+  <line x1="795" y1="500" x2="795" y2="544" class="store-line"/>
+  <text x="778" y="527" text-anchor="middle" class="small" font-weight="700">D4</text>
+  <text x="862" y="527" text-anchor="middle" class="small">Keranjang</text>
+
+  <!-- D5 -->
+  <rect x="950" y="500" width="170" height="44" class="store"/>
+  <line x1="985" y1="500" x2="985" y2="544" class="store-line"/>
+  <text x="968" y="527" text-anchor="middle" class="small" font-weight="700">D5</text>
+  <text x="1052" y="527" text-anchor="middle" class="small">Pesanan</text>
+
+  <!-- D6 -->
+  <rect x="1140" y="500" width="170" height="44" class="store"/>
+  <line x1="1175" y1="500" x2="1175" y2="544" class="store-line"/>
+  <text x="1158" y="527" text-anchor="middle" class="small" font-weight="700">D6</text>
+  <text x="1242" y="527" text-anchor="middle" class="small">Pembayaran</text>
+
+  <!-- D7 -->
+  <rect x="1330" y="500" width="170" height="44" class="store"/>
+  <line x1="1365" y1="500" x2="1365" y2="544" class="store-line"/>
+  <text x="1348" y="527" text-anchor="middle" class="small" font-weight="700">D7</text>
+  <text x="1432" y="527" text-anchor="middle" class="small">Pengambilan</text>
+
+  <!-- D8 -->
+  <rect x="1520" y="500" width="170" height="44" class="store"/>
+  <line x1="1555" y1="500" x2="1555" y2="544" class="store-line"/>
+  <text x="1538" y="527" text-anchor="middle" class="small" font-weight="700">D8</text>
+  <text x="1622" y="527" text-anchor="middle" class="small">Notifikasi</text>
+
+  <!-- FLOWS -->
+  <!-- Pelanggan <-> P1 -->
+  <path d="M245,235 L338,235" class="flow"/>
+  <text x="292" y="227" text-anchor="middle" class="flowtext">Data registrasi/login</text>
+  <path d="M338,265 L245,265" class="flow"/>
+  <text x="292" y="280" text-anchor="middle" class="flowtext">Info akun/sesi</text>
+
+  <!-- Pelanggan <-> P2.0 -->
+  <path d="M245,220 C430,150 620,150 718,220" class="flow"/>
+  <text x="480" y="158" text-anchor="middle" class="flowtext">Lihat produk, kelola keranjang, checkout</text>
+  <path d="M718,280 C620,360 430,360 245,285" class="flow"/>
+  <text x="480" y="352" text-anchor="middle" class="flowtext">Info produk, keranjang, pesanan, kode pengambilan</text>
+
+  <!-- Pelanggan -> P5.0 (payment upload) -->
+  <path d="M210,290 C320,430 650,690 868,780" class="flow"/>
+  <text x="500" y="602" text-anchor="middle" class="flowtext">Upload bukti pembayaran</text>
+  <path d="M868,820 C650,900 320,700 180,290" class="flow"/>
+  <text x="500" y="858" text-anchor="middle" class="flowtext">Status pembayaran/pesanan</text>
+
+  <!-- Admin <-> P3.0 -->
+  <path d="M245,785 L338,785" class="flow"/>
+  <text x="292" y="777" text-anchor="middle" class="flowtext">Data master/stok/pengguna</text>
+  <path d="M338,815 L245,815" class="flow"/>
+  <text x="292" y="830" text-anchor="middle" class="flowtext">Info data master/stok</text>
+
+  <!-- Admin <-> P5.0 -->
+  <path d="M245,800 C450,760 700,760 868,790" class="flow"/>
+  <text x="560" y="758" text-anchor="middle" class="flowtext">Verifikasi/tolak transfer, proses COD</text>
+  <path d="M868,810 C700,840 450,840 245,820" class="flow"/>
+  <text x="560" y="846" text-anchor="middle" class="flowtext">Data pembayaran/pesanan</text>
+
+  <!-- Staff <-> P4.0 -->
+  <path d="M1655,235 L1482,235" class="flow"/>
+  <text x="1568" y="227" text-anchor="middle" class="flowtext">Mulai/selesaikan persiapan</text>
+  <path d="M1482,265 L1655,265" class="flow"/>
+  <text x="1568" y="280" text-anchor="middle" class="flowtext">Daftar pesanan diproses</text>
+
+  <path d="M1655,250 C1570,330 1500,360 1445,330" class="flow"/>
+  <text x="1570" y="332" text-anchor="middle" class="flowtext">Konfirmasi kode pengambilan</text>
+  <path d="M1455,330 C1500,390 1580,360 1655,280" class="flow"/>
+  <text x="1575" y="372" text-anchor="middle" class="flowtext">Status pengambilan/selesai</text>
+
+  <!-- Owner <-> P6.0 -->
+  <path d="M1655,785 L1482,785" class="flow"/>
+  <text x="1568" y="777" text-anchor="middle" class="flowtext">Permintaan laporan/dashboard</text>
+  <path d="M1482,815 L1655,815" class="flow"/>
+  <text x="1568" y="830" text-anchor="middle" class="flowtext">Laporan penjualan/stok</text>
+
+  <!-- P1 <-> D1 -->
+  <path d="M390,325 C330,390 260,450 225,500" class="flow"/>
+  <text x="290" y="418" text-anchor="middle" class="flowtext">Simpan/baca data pengguna</text>
+
+  <!-- P3.0 <-> D1,D2,D3 -->
+  <path d="M390,725 C330,660 260,600 225,544" class="flow"/>
+  <text x="285" y="642" text-anchor="middle" class="flowtext">Kelola data pengguna</text>
+  <path d="M420,718 L425,544" class="flow"/>
+  <text x="445" y="632" text-anchor="middle" class="flowtext">Kelola produk/kategori</text>
+  <path d="M455,725 C520,660 590,600 630,544" class="flow"/>
+  <text x="555" y="642" text-anchor="middle" class="flowtext">Kelola stok/batch</text>
+
+  <!-- P2.0 <-> D2,D3,D4,D5,D7,D8 -->
+  <path d="M740,305 C640,380 520,450 460,500" class="flow"/>
+  <text x="600" y="392" text-anchor="middle" class="flowtext">Baca produk/kategori</text>
+  <path d="M770,330 C720,400 680,450 660,500" class="flow"/>
+  <text x="700" y="418" text-anchor="middle" class="flowtext">Cek stok</text>
+  <path d="M800,332 L845,500" class="flow"/>
+  <text x="838" y="418" text-anchor="middle" class="flowtext">CRUD keranjang</text>
+  <path d="M835,325 C900,390 980,450 1015,500" class="flow"/>
+  <text x="930" y="400" text-anchor="middle" class="flowtext">Buat pesanan/detail</text>
+  <path d="M860,315 C1040,380 1260,450 1400,500" class="flow"/>
+  <text x="1145" y="392" text-anchor="middle" class="flowtext">Buat data pengambilan</text>
+  <path d="M875,290 C1100,320 1380,420 1575,500" class="flow"/>
+  <text x="1245" y="352" text-anchor="middle" class="flowtext">Notifikasi pesanan/bukti bayar</text>
+
+  <!-- P5.0 <-> D5,D6,D3,D8 -->
+  <path d="M950,718 L1025,544" class="flow"/>
+  <text x="1010" y="640" text-anchor="middle" class="flowtext">Update status pesanan</text>
+  <path d="M985,725 C1060,660 1160,600 1215,544" class="flow"/>
+  <text x="1125" y="642" text-anchor="middle" class="flowtext">Update/verifikasi pembayaran</text>
+  <path d="M900,730 C800,670 700,600 660,544" class="flow"/>
+  <text x="760" y="642" text-anchor="middle" class="flowtext">Alokasi stok FEFO</text>
+  <path d="M1025,760 C1200,700 1420,620 1580,544" class="flow"/>
+  <text x="1315" y="676" text-anchor="middle" class="flowtext">Notifikasi status pembayaran/pesanan</text>
+
+  <!-- P4.0 <-> D5,D6,D7,D8 -->
+  <path d="M1355,325 C1240,390 1110,450 1055,500" class="flow"/>
+  <text x="1200" y="418" text-anchor="middle" class="flowtext">Baca/update pesanan</text>
+  <path d="M1385,332 C1320,390 1270,450 1245,500" class="flow"/>
+  <text x="1305" y="418" text-anchor="middle" class="flowtext">Update pembayaran COD</text>
+  <path d="M1400,332 L1415,500" class="flow"/>
+  <text x="1425" y="418" text-anchor="middle" class="flowtext">Update pengambilan</text>
+  <path d="M1455,325 C1505,390 1560,450 1590,500" class="flow"/>
+  <text x="1535" y="418" text-anchor="middle" class="flowtext">Kirim notifikasi</text>
+
+  <!-- P6.0 <-> D5,D6,D3 -->
+  <path d="M1345,725 C1240,660 1120,600 1055,544" class="flow"/>
+  <text x="1195" y="642" text-anchor="middle" class="flowtext">Baca data pesanan</text>
+  <path d="M1375,718 C1310,660 1270,600 1245,544" class="flow"/>
+  <text x="1295" y="642" text-anchor="middle" class="flowtext">Baca data pembayaran</text>
+  <path d="M1325,760 C1100,730 800,640 660,544" class="flow"/>
+  <text x="975" y="706" text-anchor="middle" class="flowtext">Baca data stok/batch</text>
+
+  <!-- P2.0 -> P5.0 (order/payment created context) -->
+  <path d="M845,325 C880,450 910,600 930,718" class="flow"/>
+  <text x="908" y="560" text-anchor="middle" class="flowtext">Pesanan dibuat / perlu verifikasi</text>
+
+  <!-- P5.0 -> P4.0 (processed orders) -->
+  <path d="M1015,740 C1140,640 1280,450 1360,325" class="flow"/>
+  <text x="1215" y="590" text-anchor="middle" class="flowtext">Pesanan diproses/siap disiapkan</text>
+
+  <!-- Notes -->
+  <rect x="55" y="1065" width="1790" height="175" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="1095" class="note-title">Keterangan Proses:</text>
+  <text x="80" y="1118" class="note">P1.0 Autentikasi &amp; Profil: registrasi pelanggan, login/logout, pengelolaan profil dan password.</text>
+  <text x="80" y="1138" class="note">P2.0 Keranjang &amp; Pemesanan: melihat produk, menambah/mengubah/hapus keranjang, checkout, pembuatan pesanan, detail pesanan, pembayaran awal, dan kode pengambilan.</text>
+  <text x="80" y="1158" class="note">P3.0 Kelola Master Data &amp; Stok: Admin mengelola pengguna, produk, kategori, dan stok/batch produk.</text>
+  <text x="80" y="1178" class="note">P4.0 Persiapan &amp; Pengambilan: Staff Gudang memulai persiapan, menandai siap diambil, memverifikasi kode pengambilan, dan menyelesaikan pesanan.</text>
+  <text x="80" y="1198" class="note">P5.0 Kelola Pembayaran: upload bukti transfer, verifikasi/tolak oleh Admin, proses COD, alokasi stok FEFO, dan pembaruan status pembayaran/pesanan.</text>
+  <text x="80" y="1218" class="note">P6.0 Laporan &amp; Dashboard: Admin dan Owner melihat dashboard, laporan penjualan, dan laporan stok.</text>
+
+  <text x="1120" y="1095" class="note-title">Keterangan Data Store:</text>
+  <text x="1120" y="1118" class="note">D1 Pengguna | D2 Produk &amp; Kategori | D3 Stok/Batch | D4 Keranjang</text>
+  <text x="1120" y="1138" class="note">D5 Pesanan | D6 Pembayaran | D7 Pengambilan | D8 Notifikasi</text>
+  <text x="1120" y="1168" class="note-title">Catatan:</text>
+  <text x="1120" y="1191" class="note">Aliran data disusun berdasarkan fitur aktual pada kode FreshMart.</text>
+  <text x="1120" y="1211" class="note">Diagram dibuat untuk keterbacaan; detail validasi/aturan bisnis ada di proses terkait.</text>
+</svg>

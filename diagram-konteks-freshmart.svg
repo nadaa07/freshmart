@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 30px; font-weight: 700; fill: #1f2937; }
+      .subtitle { font-size: 13px; fill: #4b5563; }
+      .entity { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .system { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 2.5; }
+      .label { font-size: 14px; fill: #111827; font-weight: 700; }
+      .text { font-size: 12px; fill: #111827; }
+      .flow { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .flow-label { font-size: 11.5px; fill: #1f2937; background: #fff; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#334155" />
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="980" fill="#ffffff"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Diagram Konteks - Sistem FreshMart</text>
+  <text x="700" y="72" text-anchor="middle" class="subtitle">Menggambarkan entitas eksternal dan aliran data utama dengan sistem FreshMart</text>
+
+  <!-- Central System -->
+  <circle cx="700" cy="500" r="135" class="system" filter="url(#shadow)"/>
+  <text x="700" y="486" text-anchor="middle" class="label" font-size="18">Sistem</text>
+  <text x="700" y="512" text-anchor="middle" class="label" font-size="18">FreshMart</text>
+  <text x="700" y="536" text-anchor="middle" class="text">Aplikasi Pemesanan &amp; Pengambilan</text>
+  <text x="700" y="554" text-anchor="middle" class="text">Produk Sembako</text>
+
+  <!-- Entities -->
+  <!-- Pelanggan -->
+  <rect x="90" y="410" width="210" height="110" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="195" y="458" text-anchor="middle" class="label">Pelanggan</text>
+  <text x="195" y="480" text-anchor="middle" class="text">(Pengunjung / Pelanggan)</text>
+
+  <!-- Admin -->
+  <rect x="595" y="90" width="210" height="100" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="700" y="145" text-anchor="middle" class="label">Admin</text>
+
+  <!-- Staff Gudang -->
+  <rect x="1100" y="410" width="210" height="110" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="1205" y="470" text-anchor="middle" class="label">Staff Gudang</text>
+
+  <!-- Owner -->
+  <rect x="595" y="800" width="210" height="100" rx="10" class="entity" filter="url(#shadow)"/>
+  <text x="700" y="855" text-anchor="middle" class="label">Owner</text>
+
+  <!-- Flows: Pelanggan <-> Sistem -->
+  <path d="M300,435 C420,400 500,400 575,445" class="flow"/>
+  <text x="430" y="395" text-anchor="middle" class="flow-label">Data registrasi/login, profil,</text>
+  <text x="430" y="410" text-anchor="middle" class="flow-label">pencarian produk, keranjang,</text>
+  <text x="430" y="425" text-anchor="middle" class="flow-label">checkout/pesanan, bukti pembayaran</text>
+
+  <path d="M570,555 C500,600 420,600 300,495" class="flow"/>
+  <text x="430" y="585" text-anchor="middle" class="flow-label">Info produk/kategori/stok, status keranjang,</text>
+  <text x="430" y="600" text-anchor="middle" class="flow-label">detail pesanan, status pembayaran,</text>
+  <text x="430" y="615" text-anchor="middle" class="flow-label">kode pengambilan, notifikasi</text>
+
+  <!-- Flows: Admin <-> Sistem -->
+  <path d="M670,190 C650,260 650,320 675,368" class="flow"/>
+  <text x="565" y="255" text-anchor="middle" class="flow-label">Data produk, kategori, stok/batch,</text>
+  <text x="565" y="270" text-anchor="middle" class="flow-label">data pengguna, verifikasi/tolak</text>
+  <text x="565" y="285" text-anchor="middle" class="flow-label">pembayaran, proses pesanan COD</text>
+
+  <path d="M725,368 C750,320 750,260 730,190" class="flow"/>
+  <text x="845" y="255" text-anchor="middle" class="flow-label">Data pesanan &amp; pembayaran,</text>
+  <text x="845" y="270" text-anchor="middle" class="flow-label">notifikasi bukti pembayaran,</text>
+  <text x="845" y="285" text-anchor="middle" class="flow-label">laporan &amp; informasi pengelolaan</text>
+
+  <!-- Flows: Staff Gudang <-> Sistem -->
+  <path d="M1100,435 C980,400 900,400 825,445" class="flow"/>
+  <text x="965" y="395" text-anchor="middle" class="flow-label">Update persiapan pesanan,</text>
+  <text x="965" y="410" text-anchor="middle" class="flow-label">konfirmasi kode pengambilan,</text>
+  <text x="965" y="425" text-anchor="middle" class="flow-label">status pengambilan/COD</text>
+
+  <path d="M830,555 C900,600 980,600 1100,495" class="flow"/>
+  <text x="965" y="585" text-anchor="middle" class="flow-label">Daftar pesanan diproses/siap diambil,</text>
+  <text x="965" y="600" text-anchor="middle" class="flow-label">detail pesanan, kode pengambilan,</text>
+  <text x="965" y="615" text-anchor="middle" class="flow-label">notifikasi pesanan baru</text>
+
+  <!-- Flows: Owner <-> Sistem -->
+  <path d="M670,800 C650,730 650,680 675,632" class="flow"/>
+  <text x="560" y="715" text-anchor="middle" class="flow-label">Permintaan laporan</text>
+  <text x="560" y="730" text-anchor="middle" class="flow-label">penjualan &amp; stok</text>
+
+  <path d="M725,632 C750,680 750,730 730,800" class="flow"/>
+  <text x="845" y="715" text-anchor="middle" class="flow-label">Laporan penjualan, laporan stok,</text>
+  <text x="845" y="730" text-anchor="middle" class="flow-label">ringkasan dashboard Owner</text>
+
+  <!-- Legend / Notes -->
+  <rect x="70" y="860" width="1260" height="85" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="90" y="885" class="text" font-weight="700" font-size="13">Catatan:</text>
+  <text x="90" y="906" class="text">• Diagram konteks menampilkan Sistem FreshMart sebagai satu proses utama dan entitas eksternal yang berinteraksi dengannya.</text>
+  <text x="90" y="926" class="text">• Aliran data disesuaikan dengan fitur pada sistem: autentikasi, belanja/keranjang/checkout, pembayaran transfer/COD, verifikasi Admin, persiapan &amp; pengambilan Staff Gudang, serta laporan Owner.</text>
+</svg>
